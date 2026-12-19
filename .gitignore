@@ -1,0 +1,8 @@
+# Installed packages and local environment settings.
+node_modules/
+.env
+
+# Local SQLite databases.
+*.db
+*.db-*
+npm-debug.log*
