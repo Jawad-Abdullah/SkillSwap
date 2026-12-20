@@ -1,53 +1,155 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <!-- The browser script fills in branding from the shared app config. -->
+    <!-- A bright welcome page for the SkillSwap community. -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="SkillSwap — Trade skills, not money.">
     <title>SkillSwap — Trade skills, not money.</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="stylesheet" href="/css/styles.css">
+    <script src="/js/ui.js" defer></script>
     <script src="/js/brand.js" defer></script>
   </head>
   <body>
     <header class="site-header">
-      <nav class="navbar" aria-label="Main navigation">
+      <nav class="navbar page-shell" aria-label="Main navigation">
         <a class="brand" href="/" aria-label="SkillSwap home">
-          <span data-app-name>SkillSwap</span>
-          <span class="nav-tagline" data-tagline>Trade skills, not money.</span>
+          <span class="logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path d="M7 12a10 10 0 0 1 17-5l2 2" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M26 4v6h-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M25 20a10 10 0 0 1-17 5l-2-2" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M6 28v-6h6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <span class="wordmark"><span data-brand-first>Skill</span><span class="wordmark-accent" data-brand-second>Swap</span></span>
+            <span class="brand-tagline" data-tagline>Trade skills, not money.</span>
+          </span>
         </a>
         <div class="nav-actions">
-          <a class="nav-link" href="#how-it-works">How it works</a>
-          <a class="nav-link" href="/browse.html">Browse Skills</a>
+          <a class="nav-link" href="/browse.html">Explore skills</a>
           <a class="nav-link" href="/my-requests.html">My Requests</a>
           <a class="nav-link" href="/dashboard.html">Dashboard</a>
           <a class="nav-link" href="/login.html">Log in</a>
-          <a class="button nav-button" href="/register.html">Join SkillSwap</a>
+          <a class="button button-small" href="/register.html">Join free <span aria-hidden="true">↗</span></a>
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode">
+            <span data-theme-icon aria-hidden="true">☾</span>
+          </button>
         </div>
       </nav>
     </header>
 
     <main>
-      <section class="hero">
-        <p class="eyebrow" data-app-name>SkillSwap</p>
-        <h1 data-tagline>Trade skills, not money.</h1>
-        <p class="hero-copy">
-          Share what you know, learn something new, and grow together.
-        </p>
-        <a class="button" href="#how-it-works">Explore the idea</a>
+      <section class="landing-hero">
+        <div class="hero-inner page-shell">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-dot"></span> <span data-app-name>SkillSwap</span> community built on sharing</p>
+            <h1>Trade skills,<br><span class="hero-accent">not money.</span></h1>
+            <p class="hero-description">
+              Your next favorite skill is one conversation away. Teach what you know,
+              learn what you love, and make something valuable together.
+            </p>
+            <div class="hero-actions">
+              <a class="button button-large" href="/browse.html">Explore skills <span aria-hidden="true">→</span></a>
+              <a class="button button-quiet button-large" href="/register.html">Create an account</a>
+            </div>
+            <div class="hero-note">
+              <span class="mini-avatars" aria-hidden="true"><i>A</i><i>J</i><i>M</i></span>
+              <span>Good things happen when we share what we know.</span>
+            </div>
+          </div>
+
+          <div class="hero-art" aria-label="Example skills being exchanged">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <article class="floating-skill floating-skill-top">
+              <span class="skill-icon icon-design" aria-hidden="true">✦</span>
+              <span><strong>Brand design</strong><small>Offered by Maya</small></span>
+              <span class="floating-arrow" aria-hidden="true">↗</span>
+            </article>
+            <div class="swap-orb" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none">
+                <path d="M6 11a10 10 0 0 1 17-5l3 3" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M26 4v6h-6M26 21a10 10 0 0 1-17 5l-3-3" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M6 28v-6h6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <article class="floating-skill floating-skill-bottom">
+              <span class="skill-icon icon-music" aria-hidden="true">♫</span>
+              <span><strong>Guitar basics</strong><small>Wanted by Jordan</small></span>
+              <span class="floating-arrow" aria-hidden="true">↗</span>
+            </article>
+            <span class="hero-spark spark-one" aria-hidden="true">✳</span>
+            <span class="hero-spark spark-two" aria-hidden="true">✦</span>
+          </div>
+        </div>
       </section>
 
-      <section class="intro" id="how-it-works">
-        <h2>Skills are better when shared</h2>
-        <p>
-          Find people who want to learn your skill and offer one of your own in
-          return.
-        </p>
+      <section class="section-shell category-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Find your next thing</p>
+            <h2>Curiosity has no category.</h2>
+          </div>
+          <a class="text-link" href="/browse.html">Browse all skills <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="category-tiles">
+          <a class="category-tile category-design" href="/browse.html?category=Design">
+            <span class="category-tile-icon" aria-hidden="true">✦</span><strong>Design</strong><span>Make it visual</span>
+          </a>
+          <a class="category-tile category-programming" href="/browse.html?category=Programming">
+            <span class="category-tile-icon" aria-hidden="true">⌘</span><strong>Programming</strong><span>Make it work</span>
+          </a>
+          <a class="category-tile category-languages" href="/browse.html?category=Languages">
+            <span class="category-tile-icon" aria-hidden="true">文</span><strong>Languages</strong><span>Say hello anywhere</span>
+          </a>
+          <a class="category-tile category-music" href="/browse.html?category=Music">
+            <span class="category-tile-icon" aria-hidden="true">♫</span><strong>Music</strong><span>Find your rhythm</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="how-section" id="how-it-works">
+        <div class="section-shell">
+          <div class="section-heading section-heading-centered">
+            <div>
+              <p class="eyebrow">Simple by nature</p>
+              <h2>Good skills go both ways.</h2>
+              <p class="section-description">A little knowledge shared can go a long way.</p>
+            </div>
+          </div>
+          <div class="steps-grid">
+            <article class="step-card"><span class="step-number">01</span><span class="step-icon" aria-hidden="true">◎</span><h3>Find your people</h3><p>Browse real skills from people in your community.</p></article>
+            <article class="step-card"><span class="step-number">02</span><span class="step-icon" aria-hidden="true">↗</span><h3>Make an exchange</h3><p>Send a note and agree on a swap that works for you.</p></article>
+            <article class="step-card"><span class="step-number">03</span><span class="step-icon" aria-hidden="true">✳</span><h3>Learn something new</h3><p>Share what you know, celebrate the progress, repeat.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="closing-cta page-shell">
+        <div>
+          <p class="eyebrow">Your next skill starts here</p>
+          <h2>Bring a skill.<br>Leave with a new one.</h2>
+        </div>
+        <a class="button button-large button-light" href="/register.html">Get started — it's free <span aria-hidden="true">→</span></a>
       </section>
     </main>
 
     <footer class="site-footer">
-      <p><span data-app-name>SkillSwap</span> — <span data-tagline>Trade skills, not money.</span></p>
+      <div class="footer-inner page-shell">
+        <a class="brand footer-brand" href="/">
+          <span class="logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path d="M7 12a10 10 0 0 1 17-5l2 2M26 4v6h-6M25 20a10 10 0 0 1-17 5l-2-2M6 28v-6h6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="brand-copy"><span class="wordmark"><span data-brand-first>Skill</span><span class="wordmark-accent" data-brand-second>Swap</span></span><span class="brand-tagline" data-tagline>Trade skills, not money.</span></span>
+        </a>
+        <p>Made for people who love to learn.</p>
+        <span class="footer-copyright">© <span data-year></span> SkillSwap</span>
+      </div>
     </footer>
   </body>
 </html>

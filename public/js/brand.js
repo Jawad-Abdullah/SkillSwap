@@ -9,12 +9,27 @@ async function applyBranding() {
   const branding = await response.json();
   document.title = `${branding.appName} — ${branding.tagline}`;
 
+  const firstWord = branding.appName.match(/^[A-Z]?[a-z]+/)?.[0] || branding.appName;
+  const secondWord = branding.appName.slice(firstWord.length);
+
+  document.querySelectorAll('[data-brand-first]').forEach((element) => {
+    element.textContent = firstWord;
+  });
+
+  document.querySelectorAll('[data-brand-second]').forEach((element) => {
+    element.textContent = secondWord;
+  });
+
   document.querySelectorAll('[data-app-name]').forEach((element) => {
     element.textContent = branding.appName;
   });
 
   document.querySelectorAll('[data-tagline]').forEach((element) => {
     element.textContent = branding.tagline;
+  });
+
+  document.querySelectorAll('[data-year]').forEach((element) => {
+    element.textContent = new Date().getFullYear();
   });
 }
 

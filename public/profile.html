@@ -5,28 +5,31 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Your profile — SkillSwap</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="stylesheet" href="/css/styles.css">
+    <script src="/js/ui.js" defer></script>
     <script src="/js/brand.js" defer></script>
     <script src="/js/auth.js" defer></script>
   </head>
   <body>
     <header class="site-header">
-      <nav class="navbar" aria-label="Main navigation">
+      <nav class="navbar page-shell" aria-label="Main navigation">
         <a class="brand" href="/">
-          <span data-app-name>SkillSwap</span>
-          <span class="nav-tagline" data-tagline>Trade skills, not money.</span>
+          <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M7 12a10 10 0 0 1 17-5l2 2M26 4v6h-6M25 20a10 10 0 0 1-17 5l-2-2M6 28v-6h6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="brand-copy"><span class="wordmark"><span data-brand-first>Skill</span><span class="wordmark-accent" data-brand-second>Swap</span></span><span class="brand-tagline" data-tagline>Trade skills, not money.</span></span>
         </a>
         <div class="nav-actions">
           <a class="nav-link" href="/browse.html">Browse Skills</a>
           <a class="nav-link" href="/my-requests.html">My Requests</a>
           <a class="nav-link" href="/dashboard.html">Dashboard</a>
-          <button class="button nav-button" type="button" data-logout>Log out</button>
+          <button class="button button-small" type="button" data-logout>Log out</button>
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode"><span data-theme-icon aria-hidden="true">☾</span></button>
         </div>
       </nav>
     </header>
     <main class="form-page">
       <form class="card form-card" data-form="profile" novalidate>
-        <p class="eyebrow" data-app-name>SkillSwap</p>
+        <p class="eyebrow"><span class="eyebrow-dot"></span> Your member card</p>
         <h1>Your profile</h1>
         <p class="form-intro">Update how other members see you.</p>
         <section class="profile-stats" aria-label="Your SkillSwap stats">
@@ -51,7 +54,14 @@
       </form>
     </main>
     <footer class="site-footer">
-      <p><span data-app-name>SkillSwap</span> — <span data-tagline>Trade skills, not money.</span></p>
+      <div class="footer-inner page-shell">
+        <a class="brand footer-brand" href="/">
+          <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M7 12a10 10 0 0 1 17-5l2 2M26 4v6h-6M25 20a10 10 0 0 1-17 5l-2-2M6 28v-6h6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="brand-copy"><span class="wordmark"><span data-brand-first>Skill</span><span class="wordmark-accent" data-brand-second>Swap</span></span><span class="brand-tagline" data-tagline>Trade skills, not money.</span></span>
+        </a>
+        <p>Made for people who love to learn.</p>
+        <span class="footer-copyright">© <span data-year></span> SkillSwap</span>
+      </div>
     </footer>
   </body>
 </html>

@@ -64,6 +64,7 @@ async function handleAccountForm(form, mode) {
       window.location.assign('/profile.html');
     } catch (error) {
       showMessage(form, error.message, true);
+      window.showToast(error.message, 'error');
     }
   });
 }
@@ -106,8 +107,10 @@ async function handleProfileForm(form) {
       });
       form.elements.name.value = result.user.name;
       showMessage(form, result.message, false);
+      window.showToast(result.message, 'success');
     } catch (error) {
       showMessage(form, error.message, true);
+      window.showToast(error.message, 'error');
     }
   });
 }
@@ -130,7 +133,7 @@ document.querySelectorAll('[data-logout]').forEach((button) => {
       await callApi('/api/auth/logout', { method: 'POST' });
       window.location.assign('/login.html');
     } catch (error) {
-      window.alert(error.message);
+      window.showToast(error.message, 'error');
     }
   });
 });

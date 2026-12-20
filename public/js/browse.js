@@ -27,11 +27,20 @@ const feedback = document.querySelector('[data-feedback]');
 const formMessage = document.querySelector('[data-form-message]');
 const editingSkillId = { value: null };
 const userSignedIn = { value: false };
+const categoryVisuals = {
+  Design: { icon: '✦', className: 'category-design' },
+  Programming: { icon: '⌘', className: 'category-programming' },
+  Languages: { icon: '文', className: 'category-languages' },
+  Maths: { icon: '∑', className: 'category-maths' },
+  Music: { icon: '♫', className: 'category-music' },
+  Fitness: { icon: '↗', className: 'category-fitness' }
+};
 
 function showFeedback(message, state) {
   feedback.textContent = message;
   feedback.classList.toggle('is-error', state === 'error');
   feedback.classList.toggle('is-success', state === 'success');
+  feedback.classList.toggle('is-loading', state === 'loading');
 }
 
 function showFormMessage(message, isError) {
@@ -56,7 +65,10 @@ function createSkillCard(skill) {
 
   const meta = document.createElement('div');
   meta.className = 'skill-meta';
-  addText(meta, 'span', 'skill-category', skill.category);
+  const visual = categoryVisuals[skill.category] || { icon: '◇', className: '' };
+  const categoryIcon = addText(meta, 'span', `skill-icon skill-icon-small ${visual.className}`, visual.icon);
+  categoryIcon.setAttribute('aria-hidden', 'true');
+  addText(meta, 'span', `skill-category ${visual.className}`, skill.category);
   addText(meta, 'span', `skill-type skill-type-${skill.type}`, skill.type === 'offer' ? 'Offering' : 'Looking for');
   card.append(meta);
 
@@ -112,11 +124,13 @@ function createSkillCard(skill) {
 }
 
 async function loadSkills() {
-  const parameters = new URLSearchParams(new FormData(filtersForm));
+  const filters = Array.from(new FormData(filtersForm).entries())
+    .filter(([, value]) => String(value).trim() !== '');
+  const parameters = new URLSearchParams(filters);
   const query = parameters.toString();
   skillResults.replaceChildren();
   emptyState.hidden = true;
-  showFeedback('Loading skills...', '');
+  showFeedback('Loading skills...', 'loading');
 
   try {
     const result = await skillsApi(`/api/skills${query ? `?${query}` : ''}`);
@@ -127,6 +141,7 @@ async function loadSkills() {
     showFeedback(`${result.skills.length} skill${result.skills.length === 1 ? '' : 's'} found.`, 'success');
   } catch (error) {
     showFeedback(error.message, 'error');
+    window.showToast(error.message, 'error');
   }
 }
 
@@ -155,6 +170,7 @@ async function startEditing(skillId) {
     createPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
   } catch (error) {
     showFeedback(error.message, 'error');
+    window.showToast(error.message, 'error');
   }
 }
 
@@ -168,9 +184,11 @@ async function deleteSkill(skillId) {
       method: 'DELETE'
     });
     showFeedback(result.message, 'success');
+    window.showToast(result.message, 'success');
     await loadSkills();
   } catch (error) {
     showFeedback(error.message, 'error');
+    window.showToast(error.message, 'error');
   }
 }
 
@@ -197,9 +215,11 @@ skillForm.addEventListener('submit', async (event) => {
 
     resetSkillForm();
     showFeedback(result.message, 'success');
+    window.showToast(result.message, 'success');
     await loadSkills();
   } catch (error) {
     showFormMessage(error.message, true);
+    window.showToast(error.message, 'error');
   }
 });
 
@@ -243,12 +263,21 @@ skillResults.addEventListener('submit', async (event) => {
     requestForm.hidden = true;
     requestForm.reset();
     showFeedback(result.message, 'success');
+    window.showToast(result.message, 'success');
   } catch (error) {
     showFeedback(error.message, 'error');
+    window.showToast(error.message, 'error');
   }
 });
 
 async function initializeBrowse() {
+  const parameters = new URLSearchParams(window.location.search);
+  ['keyword', 'category', 'type'].forEach((key) => {
+    if (parameters.has(key) && filtersForm.elements[key]) {
+      filtersForm.elements[key].value = parameters.get(key);
+    }
+  });
+
   try {
     await skillsApi('/api/profile');
     userSignedIn.value = true;
@@ -256,9 +285,10 @@ async function initializeBrowse() {
   } catch (error) {
     if (error.message === 'Please log in to continue.') {
       loginNote.hidden = false;
-      return;
+    } else {
+      showFeedback(error.message, 'error');
+      window.showToast(error.message, 'error');
     }
-    showFeedback(error.message, 'error');
   }
 
   await loadSkills();

@@ -27,6 +27,7 @@ function showRequestFeedback(message, state) {
   requestFeedback.textContent = message;
   requestFeedback.classList.toggle('is-error', state === 'error');
   requestFeedback.classList.toggle('is-success', state === 'success');
+  requestFeedback.classList.toggle('is-loading', state === 'loading');
 }
 
 function appendText(parent, tagName, className, value) {
@@ -166,7 +167,7 @@ async function loadRequests(direction) {
   activeDirection = direction;
   requestList.replaceChildren();
   requestEmpty.hidden = true;
-  showRequestFeedback('Loading requests...', '');
+  showRequestFeedback('Loading requests...', 'loading');
 
   try {
     const result = await requestsApi(`/api/requests?direction=${encodeURIComponent(direction)}`);
@@ -186,6 +187,7 @@ async function loadRequests(direction) {
     }
 
     showRequestFeedback(error.message, 'error');
+    window.showToast(error.message, 'error');
   }
 }
 
@@ -213,10 +215,12 @@ requestList.addEventListener('click', async (event) => {
       body: JSON.stringify({ status: button.dataset.nextStatus })
     });
     showRequestFeedback(result.message, 'success');
+    window.showToast(result.message, 'success');
     await loadRequests(activeDirection);
   } catch (error) {
     button.disabled = false;
     showRequestFeedback(error.message, 'error');
+    window.showToast(error.message, 'error');
   }
 });
 
@@ -242,9 +246,11 @@ requestList.addEventListener('submit', async (event) => {
       })
     });
     showRequestFeedback(result.message, 'success');
+    window.showToast(result.message, 'success');
     await loadRequests(activeDirection);
   } catch (error) {
     showRequestFeedback(error.message, 'error');
+    window.showToast(error.message, 'error');
   }
 });
 

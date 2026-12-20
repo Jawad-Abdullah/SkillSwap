@@ -1,6 +1,8 @@
 // Load the SQL-backed community stats and render them as simple cards.
 async function loadDashboard() {
   const feedback = document.querySelector('[data-dashboard-feedback]');
+  feedback.textContent = 'Loading community stats...';
+  feedback.classList.add('is-loading');
 
   try {
     const response = await fetch('/api/dashboard');
@@ -15,9 +17,12 @@ async function loadDashboard() {
     renderTopRatedUsers(result.topRatedUsers);
     renderTrendingCategories(result.trendingCategories);
     feedback.textContent = '';
+    feedback.classList.remove('is-loading');
   } catch (error) {
     feedback.textContent = error.message;
     feedback.classList.add('is-error');
+    feedback.classList.remove('is-loading');
+    window.showToast(error.message, 'error');
   }
 }
 
