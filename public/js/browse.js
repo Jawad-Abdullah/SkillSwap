@@ -26,6 +26,7 @@ const loginNote = document.querySelector('[data-login-note]');
 const feedback = document.querySelector('[data-feedback]');
 const formMessage = document.querySelector('[data-form-message]');
 const editingSkillId = { value: null };
+const userSignedIn = { value: false };
 
 function showFeedback(message, state) {
   feedback.textContent = message;
@@ -76,6 +77,35 @@ function createSkillCard(skill) {
     deleteButton.dataset.deleteSkill = skill.id;
 
     card.append(actions);
+  } else if (userSignedIn.value) {
+    const requestButton = addText(card, 'button', 'button request-start', 'Request this skill');
+    requestButton.type = 'button';
+    requestButton.dataset.requestStart = skill.id;
+
+    const requestForm = document.createElement('form');
+    requestForm.className = 'swap-request-form';
+    requestForm.hidden = true;
+    requestForm.dataset.swapRequest = skill.id;
+
+    const messageLabel = document.createElement('label');
+    messageLabel.htmlFor = `request-message-${skill.id}`;
+    messageLabel.textContent = 'Message to the skill owner';
+
+    const message = document.createElement('textarea');
+    message.id = `request-message-${skill.id}`;
+    message.name = 'message';
+    message.rows = 3;
+    message.maxLength = 500;
+    message.required = true;
+    message.placeholder = 'Briefly introduce yourself and what you hope to learn.';
+
+    const submit = addText(requestForm, 'button', 'button', 'Send request');
+    submit.type = 'submit';
+    requestForm.prepend(messageLabel, message);
+    card.append(requestForm);
+  } else {
+    const loginLink = addText(card, 'a', 'button request-start', 'Log in to request');
+    loginLink.href = '/login.html';
   }
 
   return card;
@@ -178,17 +208,50 @@ document.querySelector('[data-cancel-edit]').addEventListener('click', resetSkil
 skillResults.addEventListener('click', (event) => {
   const editButton = event.target.closest('[data-edit-skill]');
   const deleteButton = event.target.closest('[data-delete-skill]');
+  const requestButton = event.target.closest('[data-request-start]');
 
   if (editButton) {
     startEditing(editButton.dataset.editSkill);
   } else if (deleteButton) {
     deleteSkill(deleteButton.dataset.deleteSkill);
+  } else if (requestButton) {
+    const requestForm = Array.from(skillResults.querySelectorAll('[data-swap-request]'))
+      .find((form) => form.dataset.swapRequest === requestButton.dataset.requestStart);
+    if (requestForm) {
+      requestForm.hidden = !requestForm.hidden;
+    }
   }
 });
 
-async function showCreateFormForSignedInUser() {
+skillResults.addEventListener('submit', async (event) => {
+  const requestForm = event.target.closest('[data-swap-request]');
+  if (!requestForm) {
+    return;
+  }
+
+  event.preventDefault();
+  const message = new FormData(requestForm).get('message');
+
+  try {
+    const result = await skillsApi('/api/requests', {
+      method: 'POST',
+      body: JSON.stringify({
+        skill_id: Number(requestForm.dataset.swapRequest),
+        message
+      })
+    });
+    requestForm.hidden = true;
+    requestForm.reset();
+    showFeedback(result.message, 'success');
+  } catch (error) {
+    showFeedback(error.message, 'error');
+  }
+});
+
+async function initializeBrowse() {
   try {
     await skillsApi('/api/profile');
+    userSignedIn.value = true;
     createPanel.hidden = false;
   } catch (error) {
     if (error.message === 'Please log in to continue.') {
@@ -197,7 +260,8 @@ async function showCreateFormForSignedInUser() {
     }
     showFeedback(error.message, 'error');
   }
+
+  await loadSkills();
 }
 
-showCreateFormForSignedInUser();
-loadSkills();
+initializeBrowse();

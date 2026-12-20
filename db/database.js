@@ -42,6 +42,10 @@ const schema = `
     FOREIGN KEY (skill_id) REFERENCES skills(id) ON DELETE CASCADE
   );
 
+  CREATE UNIQUE INDEX IF NOT EXISTS idx_swap_requests_pending_sender_skill
+    ON swap_requests (sender_id, skill_id)
+    WHERE status = 'pending';
+
   CREATE TABLE IF NOT EXISTS reviews (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     request_id INTEGER NOT NULL,

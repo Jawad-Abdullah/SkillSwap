@@ -33,6 +33,8 @@ again safely without duplicating its demo records. Demo logins use
 ## Skills
 
 - Visit `/browse.html` to search listings or filter by category and offer/want.
+- Signed-in users can send a short request message to another user's skill from
+  its listing card.
 - `GET /api/skills` lists skills newest first and accepts `keyword`, `category`,
   and `type` query parameters.
 - `GET /api/skills/:id` returns one skill.
@@ -41,6 +43,18 @@ again safely without duplicating its demo records. Demo logins use
   only the skill owner can edit or delete it.
 - Create and update requests accept `title`, `description`, `category`, and
   `type` (`offer` or `want`) as JSON.
+
+## Swap requests
+
+- Visit `/my-requests.html` to switch between sent and received requests.
+- `POST /api/requests` accepts `skill_id` and `message` and requires login.
+  Users cannot request their own skill, and a user can have only one pending
+  request per skill.
+- `GET /api/requests?direction=sent` or `direction=received` returns the
+  signed-in user's requests, including the other person's name and skill title.
+- `PATCH /api/requests/:id/status` accepts `accepted`, `rejected`, or
+  `completed`. Only the skill owner can accept or reject a pending request;
+  either participant can complete an accepted request.
 
 ## Project structure
 

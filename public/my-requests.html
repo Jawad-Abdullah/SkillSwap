@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Review sent and received swap requests from one place. -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Track your SkillSwap requests.">
+    <title>My Requests — SkillSwap</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <script src="/js/brand.js" defer></script>
+    <script src="/js/requests.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="navbar" aria-label="Main navigation">
+        <a class="brand" href="/">
+          <span data-app-name>SkillSwap</span>
+          <span class="nav-tagline" data-tagline>Trade skills, not money.</span>
+        </a>
+        <div class="nav-actions">
+          <a class="nav-link" href="/browse.html">Browse Skills</a>
+          <a class="nav-link" href="/profile.html">My profile</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="form-page requests-page">
+      <section class="requests-content">
+        <p class="eyebrow" data-app-name>SkillSwap</p>
+        <h1>My Requests</h1>
+        <p class="form-intro">Keep track of skill swaps you sent and received.</p>
+
+        <div class="request-tabs" role="tablist" aria-label="Request type">
+          <button class="request-tab is-active" type="button" role="tab" aria-selected="true" data-direction="sent">
+            Sent
+          </button>
+          <button class="request-tab" type="button" role="tab" aria-selected="false" data-direction="received">
+            Received
+          </button>
+        </div>
+
+        <p class="browse-feedback" data-request-feedback role="status" aria-live="polite"></p>
+        <div class="request-list" data-request-list></div>
+        <p class="empty-state" data-request-empty hidden></p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p><span data-app-name>SkillSwap</span> — <span data-tagline>Trade skills, not money.</span></p>
+    </footer>
+  </body>
+</html>
