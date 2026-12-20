@@ -2,6 +2,7 @@
 const express = require('express');
 const homeController = require('../controllers/homeController');
 const authController = require('../controllers/authController');
+const skillsController = require('../controllers/skillsController');
 const isLoggedIn = require('../middleware/isLoggedIn');
 
 const router = express.Router();
@@ -12,5 +13,10 @@ router.post('/api/auth/login', authController.login);
 router.post('/api/auth/logout', authController.logout);
 router.get('/api/profile', isLoggedIn, authController.getProfile);
 router.put('/api/profile', isLoggedIn, authController.updateProfile);
+router.get('/api/skills', skillsController.listSkills);
+router.get('/api/skills/:id', skillsController.getSkill);
+router.post('/api/skills', isLoggedIn, skillsController.createSkill);
+router.put('/api/skills/:id', isLoggedIn, skillsController.updateSkill);
+router.delete('/api/skills/:id', isLoggedIn, skillsController.deleteSkill);
 
 module.exports = router;

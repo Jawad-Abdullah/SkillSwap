@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Browse and manage skill listings through the SkillSwap API. -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Browse skills to offer and learn on SkillSwap.">
+    <title>Browse Skills — SkillSwap</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <script src="/js/brand.js" defer></script>
+    <script src="/js/browse.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="navbar" aria-label="Main navigation">
+        <a class="brand" href="/">
+          <span data-app-name>SkillSwap</span>
+          <span class="nav-tagline" data-tagline>Trade skills, not money.</span>
+        </a>
+        <div class="nav-actions">
+          <a class="nav-link" href="/">Home</a>
+          <a class="nav-link" href="/profile.html">My profile</a>
+          <a class="nav-link" href="/login.html">Log in</a>
+          <a class="button nav-button" href="/register.html">Join SkillSwap</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="browse-page">
+      <section class="browse-heading">
+        <p class="eyebrow" data-app-name>SkillSwap</p>
+        <h1>Browse Skills</h1>
+        <p>Find something to learn or share a skill with the community.</p>
+      </section>
+
+      <section class="browse-layout" aria-label="Skills and filters">
+        <div class="browse-results">
+          <form class="card filters" data-filters>
+            <label class="search-field" for="keyword">
+              Search skills
+              <input id="keyword" name="keyword" type="search" maxlength="100" placeholder="Try design or guitar">
+            </label>
+            <label for="filter-category">
+              Category
+              <select id="filter-category" name="category">
+                <option value="">All categories</option>
+                <option>Design</option>
+                <option>Programming</option>
+                <option>Languages</option>
+                <option>Maths</option>
+                <option>Music</option>
+                <option>Fitness</option>
+              </select>
+            </label>
+            <label for="filter-type">
+              Type
+              <select id="filter-type" name="type">
+                <option value="">Offers and wants</option>
+                <option value="offer">Offering</option>
+                <option value="want">Looking for</option>
+              </select>
+            </label>
+            <button class="button" type="submit">Search</button>
+          </form>
+
+          <p class="browse-feedback" data-feedback role="status" aria-live="polite"></p>
+          <div class="skill-grid" data-skills aria-live="polite"></div>
+          <p class="empty-state" data-empty hidden>No skills match your search. Try changing the filters.</p>
+        </div>
+
+        <aside class="card add-skill-panel" data-create-panel hidden>
+          <h2 data-form-heading>Add a Skill</h2>
+          <p class="form-intro">Share something you can teach or want to learn.</p>
+          <form class="skill-form" data-skill-form novalidate>
+            <label for="skill-title">Title</label>
+            <input id="skill-title" name="title" type="text" maxlength="120" required>
+            <label for="skill-description">Description</label>
+            <textarea id="skill-description" name="description" rows="4" maxlength="2000" required></textarea>
+            <label for="skill-category">Category</label>
+            <select id="skill-category" name="category" required>
+              <option value="">Choose a category</option>
+              <option>Design</option>
+              <option>Programming</option>
+              <option>Languages</option>
+              <option>Maths</option>
+              <option>Music</option>
+              <option>Fitness</option>
+            </select>
+            <label for="skill-type">I want to</label>
+            <select id="skill-type" name="type" required>
+              <option value="offer">Offer this skill</option>
+              <option value="want">Learn this skill</option>
+            </select>
+            <p class="form-message" data-form-message role="alert" aria-live="polite"></p>
+            <div class="skill-form-actions">
+              <button class="button" type="submit" data-save-button>Add skill</button>
+              <button class="button button-secondary" type="button" data-cancel-edit hidden>Cancel edit</button>
+            </div>
+          </form>
+        </aside>
+
+        <aside class="card login-note" data-login-note hidden>
+          <h2>Share a skill</h2>
+          <p>Log in to add and manage your skill listings.</p>
+          <a class="button" href="/login.html">Log in</a>
+        </aside>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p><span data-app-name>SkillSwap</span> — <span data-tagline>Trade skills, not money.</span></p>
+    </footer>
+  </body>
+</html>

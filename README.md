@@ -30,6 +30,18 @@ again safely without duplicating its demo records. Demo logins use
 - `GET /api/profile` and `PUT /api/profile` require a signed-in session. Profile
   updates accept `name` and `bio` as JSON.
 
+## Skills
+
+- Visit `/browse.html` to search listings or filter by category and offer/want.
+- `GET /api/skills` lists skills newest first and accepts `keyword`, `category`,
+  and `type` query parameters.
+- `GET /api/skills/:id` returns one skill.
+- `POST /api/skills` creates a skill; `PUT /api/skills/:id` edits one; and
+  `DELETE /api/skills/:id` removes one. These three routes require login, and
+  only the skill owner can edit or delete it.
+- Create and update requests accept `title`, `description`, `category`, and
+  `type` (`offer` or `want`) as JSON.
+
 ## Project structure
 
 - `app.js` starts and configures the Express server.
@@ -37,7 +49,8 @@ again safely without duplicating its demo records. Demo logins use
 - `controllers/` handles API responses.
 - `db/` initializes the local SQLite database and contains its demo seed script.
 - `middleware/` contains login protection and reusable Express middleware.
-- `public/` contains HTML pages, CSS, and browser JavaScript.
+- `public/` contains HTML pages, CSS, and browser JavaScript, including the
+  skills browser.
 - `routes/` maps URLs to controllers.
 
 ## Branding
