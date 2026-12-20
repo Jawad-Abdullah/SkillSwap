@@ -20,13 +20,23 @@ hashing, and Express sessions for session support. The seed script can be run
 again safely without duplicating its demo records. Demo logins use
 `demo1@test.com` or `demo2@test.com` with password `123456`.
 
+## Accounts and profiles
+
+- Visit `/register.html` to create an account or `/login.html` to sign in.
+- Visit `/profile.html` to view and edit your name and bio, then log out with
+  the button in the navigation.
+- `POST /api/auth/register` and `POST /api/auth/login` accept JSON.
+- `POST /api/auth/logout` ends the current session.
+- `GET /api/profile` and `PUT /api/profile` require a signed-in session. Profile
+  updates accept `name` and `bio` as JSON.
+
 ## Project structure
 
 - `app.js` starts and configures the Express server.
 - `config/` contains the shared app name and tagline.
-- `controllers/` handles page and API responses.
+- `controllers/` handles API responses.
 - `db/` initializes the local SQLite database and contains its demo seed script.
-- `middleware/` contains reusable Express middleware.
+- `middleware/` contains login protection and reusable Express middleware.
 - `public/` contains HTML pages, CSS, and browser JavaScript.
 - `routes/` maps URLs to controllers.
 

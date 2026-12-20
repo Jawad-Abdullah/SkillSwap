@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- This page creates an account through the SkillSwap API. -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Create account — SkillSwap</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <script src="/js/brand.js" defer></script>
+    <script src="/js/auth.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="navbar" aria-label="Main navigation">
+        <a class="brand" href="/">
+          <span data-app-name>SkillSwap</span>
+          <span class="nav-tagline" data-tagline>Trade skills, not money.</span>
+        </a>
+        <a class="nav-link" href="/login.html">Log in</a>
+      </nav>
+    </header>
+    <main class="form-page">
+      <form class="card form-card" data-form="register" novalidate>
+        <p class="eyebrow" data-app-name>SkillSwap</p>
+        <h1>Create your account</h1>
+        <p class="form-intro">Join the community and start sharing skills.</p>
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text" autocomplete="name" required>
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" required>
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" minlength="6" autocomplete="new-password" required>
+        <p class="form-message" data-message role="alert" aria-live="polite"></p>
+        <button class="button" type="submit">Create account</button>
+        <p class="form-footnote">Already a member? <a href="/login.html">Log in</a></p>
+      </form>
+    </main>
+    <footer class="site-footer">
+      <p><span data-app-name>SkillSwap</span> — <span data-tagline>Trade skills, not money.</span></p>
+    </footer>
+  </body>
+</html>

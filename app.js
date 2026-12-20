@@ -7,6 +7,7 @@ const cors = require('cors');
 const path = require('path');
 const routes = require('./routes');
 const notFound = require('./middleware/notFound');
+const apiError = require('./middleware/apiError');
 require('./db/database');
 
 const app = express();
@@ -30,6 +31,7 @@ app.use(
 
 app.use(express.static(path.join(__dirname, 'public')));
 app.use('/', routes);
+app.use('/api', apiError);
 app.use(notFound);
 
 app.listen(port, () => {

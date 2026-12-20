@@ -50,6 +50,19 @@ body {
   text-decoration: none;
 }
 
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.nav-button {
+  margin: 0;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+}
+
 .hero {
   padding: 100px 20px;
   text-align: center;
@@ -105,6 +118,90 @@ body {
   margin: 0;
 }
 
+.form-page {
+  min-height: calc(100vh - 150px);
+  padding: 56px 20px;
+  background: #f7f8fa;
+}
+
+.card {
+  background: #ffffff;
+  border: 1px solid #e1e6e9;
+  border-radius: 10px;
+  box-shadow: 0 8px 26px rgb(23 33 43 / 6%);
+}
+
+.form-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: min(100%, 460px);
+  margin: 0 auto;
+  padding: 32px;
+}
+
+.form-card h1,
+.form-card .eyebrow,
+.form-card .form-intro,
+.form-card .form-footnote {
+  margin: 0;
+}
+
+.form-intro,
+.form-footnote {
+  color: #617080;
+  line-height: 1.5;
+}
+
+.form-card label {
+  margin-top: 6px;
+  font-weight: 700;
+}
+
+.form-card input,
+.form-card textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #bac5ce;
+  border-radius: 6px;
+  color: #17212b;
+  font: inherit;
+}
+
+.form-card input:focus,
+.form-card textarea:focus {
+  outline: 2px solid #176b58;
+  outline-offset: 1px;
+}
+
+.form-card input[readonly] {
+  background: #f1f3f5;
+}
+
+.form-card .button {
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+}
+
+.form-message {
+  min-height: 1.25em;
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.form-message.is-error {
+  color: #a4262c;
+}
+
+.form-message.is-success {
+  color: #176b58;
+}
+
+.form-footnote a {
+  color: #176b58;
+}
+
 @media (max-width: 600px) {
   .navbar {
     align-items: flex-start;
@@ -117,5 +214,14 @@ body {
     align-items: flex-start;
     flex-direction: column;
     gap: 4px;
+  }
+
+  .nav-actions {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .form-card {
+    padding: 24px;
   }
 }
