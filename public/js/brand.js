@@ -24,6 +24,13 @@ async function applyBranding() {
     element.textContent = branding.appName;
   });
 
+  const description = document.querySelector('meta[name="description"]');
+  if (description) {
+    description.content = description.content
+      .replaceAll('SkillSwap', branding.appName)
+      .replaceAll('Trade skills, not money.', branding.tagline);
+  }
+
   document.querySelectorAll('[data-tagline]').forEach((element) => {
     element.textContent = branding.tagline;
   });

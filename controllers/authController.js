@@ -3,6 +3,16 @@ const bcrypt = require('bcrypt');
 const db = require('../db/database');
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const maxNameLength = 80;
+const maxEmailLength = 254;
+const maxPasswordBytes = 72;
+const maxBioLength = 1000;
+
+function isValidPassword(password) {
+  return typeof password === 'string'
+    && password.length >= 6
+    && Buffer.byteLength(password, 'utf8') <= maxPasswordBytes;
+}
 
 function getPublicUser(user) {
   return { id: user.id, name: user.name, email: user.email };
@@ -52,16 +62,20 @@ function setSessionUser(req, user, next) {
 async function register(req, res, next) {
   const { name, email, password } = req.body || {};
 
-  if (typeof name !== 'string' || name.trim().length === 0) {
-    return res.status(400).json({ error: 'Name is required.' });
+  if (typeof name !== 'string' || name.trim().length === 0 || name.trim().length > maxNameLength) {
+    return res.status(400).json({ error: `Name must be between 1 and ${maxNameLength} characters.` });
   }
 
-  if (typeof email !== 'string' || !emailPattern.test(email.trim())) {
+  if (
+    typeof email !== 'string'
+    || email.trim().length > maxEmailLength
+    || !emailPattern.test(email.trim())
+  ) {
     return res.status(400).json({ error: 'Enter a valid email address.' });
   }
 
-  if (typeof password !== 'string' || password.length < 6) {
-    return res.status(400).json({ error: 'Password must be at least 6 characters.' });
+  if (!isValidPassword(password)) {
+    return res.status(400).json({ error: 'Password must be 6 or more characters and no more than 72 UTF-8 bytes.' });
   }
 
   const cleanName = name.trim();
@@ -101,12 +115,16 @@ async function register(req, res, next) {
 async function login(req, res, next) {
   const { email, password } = req.body || {};
 
-  if (typeof email !== 'string' || !emailPattern.test(email.trim())) {
+  if (
+    typeof email !== 'string'
+    || email.trim().length > maxEmailLength
+    || !emailPattern.test(email.trim())
+  ) {
     return res.status(400).json({ error: 'Enter a valid email address.' });
   }
 
-  if (typeof password !== 'string' || password.length < 6) {
-    return res.status(400).json({ error: 'Password must be at least 6 characters.' });
+  if (!isValidPassword(password)) {
+    return res.status(400).json({ error: 'Password must be 6 or more characters and no more than 72 UTF-8 bytes.' });
   }
 
   try {
@@ -140,7 +158,7 @@ function logout(req, res, next) {
       return next(error);
     }
 
-    res.clearCookie('connect.sid', {
+    res.clearCookie('skillswap.sid', {
       httpOnly: true,
       sameSite: 'lax',
       secure: process.env.NODE_ENV === 'production'
@@ -166,12 +184,12 @@ function getProfile(req, res, next) {
 function updateProfile(req, res, next) {
   const { name, bio } = req.body || {};
 
-  if (typeof name !== 'string' || name.trim().length === 0) {
-    return res.status(400).json({ error: 'Name is required.' });
+  if (typeof name !== 'string' || name.trim().length === 0 || name.trim().length > maxNameLength) {
+    return res.status(400).json({ error: `Name must be between 1 and ${maxNameLength} characters.` });
   }
 
-  if (typeof bio !== 'string') {
-    return res.status(400).json({ error: 'Bio must be text.' });
+  if (typeof bio !== 'string' || bio.trim().length > maxBioLength) {
+    return res.status(400).json({ error: `Bio must be text with ${maxBioLength} characters or fewer.` });
   }
 
   try {

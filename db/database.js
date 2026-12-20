@@ -59,6 +59,15 @@ const schema = `
 
   CREATE UNIQUE INDEX IF NOT EXISTS idx_reviews_request_reviewer
     ON reviews (request_id, reviewer_id);
+
+  CREATE TABLE IF NOT EXISTS sessions (
+    session_id TEXT PRIMARY KEY,
+    data TEXT NOT NULL,
+    expires_at INTEGER NOT NULL
+  );
+
+  CREATE INDEX IF NOT EXISTS idx_sessions_expires_at
+    ON sessions (expires_at);
 `;
 
 // Turn on foreign-key checks for this database connection.

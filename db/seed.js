@@ -1,6 +1,7 @@
 // Add repeatable demo accounts, skills, swap requests, and reviews.
 const bcrypt = require('bcrypt');
 const db = require('./database');
+const APP_BRANDING = require('../config/appConfig');
 
 // Every demo account uses 123456; change these before using real accounts.
 const demoUsers = [
@@ -117,13 +118,13 @@ async function seed() {
   });
 
   insertSeedData();
-  console.log('Seeded 8 demo users, 20 skills, 5 swap requests, and 2 reviews.');
+  console.log(`Seeded ${demoUsers.length} ${APP_BRANDING.appName} demo users, ${demoSkills.length} skills, ${demoRequests.length} swap requests, and ${demoReviews.length} reviews.`);
   console.log('Demo login: demo1@test.com or demo2@test.com / 123456');
   db.close();
 }
 
 seed().catch((error) => {
-  console.error('Could not seed the SkillSwap database:', error);
+  console.error(`Could not seed the ${APP_BRANDING.appName} database:`, error);
   db.close();
   process.exitCode = 1;
 });

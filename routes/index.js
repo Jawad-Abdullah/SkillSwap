@@ -6,13 +6,14 @@ const skillsController = require('../controllers/skillsController');
 const requestsController = require('../controllers/requestsController');
 const dashboardController = require('../controllers/dashboardController');
 const isLoggedIn = require('../middleware/isLoggedIn');
+const authRateLimit = require('../middleware/authRateLimit');
 
 const router = express.Router();
 
 router.get('/api/branding', homeController.getBranding);
 router.get('/api/dashboard', dashboardController.getDashboard);
-router.post('/api/auth/register', authController.register);
-router.post('/api/auth/login', authController.login);
+router.post('/api/auth/register', authRateLimit, authController.register);
+router.post('/api/auth/login', authRateLimit, authController.login);
 router.post('/api/auth/logout', authController.logout);
 router.get('/api/profile', isLoggedIn, authController.getProfile);
 router.put('/api/profile', isLoggedIn, authController.updateProfile);
