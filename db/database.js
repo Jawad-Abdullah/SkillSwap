@@ -56,6 +56,9 @@ const schema = `
     FOREIGN KEY (request_id) REFERENCES swap_requests(id) ON DELETE CASCADE,
     FOREIGN KEY (reviewer_id) REFERENCES users(id) ON DELETE CASCADE
   );
+
+  CREATE UNIQUE INDEX IF NOT EXISTS idx_reviews_request_reviewer
+    ON reviews (request_id, reviewer_id);
 `;
 
 // Turn on foreign-key checks for this database connection.

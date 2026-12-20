@@ -28,7 +28,8 @@ again safely without duplicating its demo records. Demo logins use
 - `POST /api/auth/register` and `POST /api/auth/login` accept JSON.
 - `POST /api/auth/logout` ends the current session.
 - `GET /api/profile` and `PUT /api/profile` require a signed-in session. Profile
-  updates accept `name` and `bio` as JSON.
+  updates accept `name` and `bio` as JSON. The profile also includes average
+  rating and completed-swap totals.
 
 ## Skills
 
@@ -55,6 +56,17 @@ again safely without duplicating its demo records. Demo logins use
 - `PATCH /api/requests/:id/status` accepts `accepted`, `rejected`, or
   `completed`. Only the skill owner can accept or reject a pending request;
   either participant can complete an accepted request.
+- After completion, each participant can submit one 1-to-5 star review and
+  comment with `POST /api/requests/:id/reviews`.
+
+## Ratings and dashboard
+
+- The profile API includes the user's average received rating and completed
+  swap count; the profile page displays both with star icons.
+- Visit `/dashboard.html` for total users, skills, completed swaps, the top
+  five rated members, and trending skill categories.
+- `GET /api/dashboard` calculates totals with SQL aggregates, ranks users by
+  average review rating, and groups skills by category.
 
 ## Project structure
 
@@ -64,7 +76,7 @@ again safely without duplicating its demo records. Demo logins use
 - `db/` initializes the local SQLite database and contains its demo seed script.
 - `middleware/` contains login protection and reusable Express middleware.
 - `public/` contains HTML pages, CSS, and browser JavaScript, including the
-  skills browser.
+  skills browser, requests page, and dashboard.
 - `routes/` maps URLs to controllers.
 
 ## Branding

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Show overall SkillSwap activity and member ratings. -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="SkillSwap community dashboard and member ratings.">
+    <title>Dashboard — SkillSwap</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <script src="/js/brand.js" defer></script>
+    <script src="/js/dashboard.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="navbar" aria-label="Main navigation">
+        <a class="brand" href="/">
+          <span data-app-name>SkillSwap</span>
+          <span class="nav-tagline" data-tagline>Trade skills, not money.</span>
+        </a>
+        <div class="nav-actions">
+          <a class="nav-link" href="/browse.html">Browse Skills</a>
+          <a class="nav-link" href="/my-requests.html">My Requests</a>
+          <a class="nav-link" href="/profile.html">My profile</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="form-page dashboard-page">
+      <section class="dashboard-content">
+        <p class="eyebrow" data-app-name>SkillSwap</p>
+        <h1>Community Dashboard</h1>
+        <p class="form-intro">See how the SkillSwap community is growing.</p>
+        <p class="browse-feedback" data-dashboard-feedback role="status" aria-live="polite"></p>
+
+        <section class="dashboard-stats" aria-label="Community totals">
+          <article class="card dashboard-stat">
+            <h2>Total users</h2>
+            <p data-total-users>—</p>
+          </article>
+          <article class="card dashboard-stat">
+            <h2>Total skills</h2>
+            <p data-total-skills>—</p>
+          </article>
+          <article class="card dashboard-stat">
+            <h2>Completed swaps</h2>
+            <p data-total-completed>—</p>
+          </article>
+        </section>
+
+        <div class="dashboard-columns">
+          <section class="card dashboard-section">
+            <h2>Top-rated members</h2>
+            <p class="dashboard-hint">Members ranked by average review rating.</p>
+            <ol class="dashboard-list" data-top-users></ol>
+            <p class="empty-state" data-no-top-users hidden>No member ratings yet.</p>
+          </section>
+          <section class="card dashboard-section">
+            <h2>Trending categories</h2>
+            <p class="dashboard-hint">Categories with the most skill listings.</p>
+            <ol class="dashboard-list" data-trending-categories></ol>
+            <p class="empty-state" data-no-categories hidden>No skill categories yet.</p>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p><span data-app-name>SkillSwap</span> — <span data-tagline>Trade skills, not money.</span></p>
+    </footer>
+  </body>
+</html>

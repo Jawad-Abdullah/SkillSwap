@@ -8,6 +8,30 @@ function getPublicUser(user) {
   return { id: user.id, name: user.name, email: user.email };
 }
 
+function getProfileById(id) {
+  return db.prepare(`
+    SELECT users.id, users.name, users.email, users.bio,
+      (
+        SELECT AVG(reviews.rating)
+        FROM reviews
+        JOIN swap_requests ON swap_requests.id = reviews.request_id
+        WHERE swap_requests.status = 'completed'
+          AND (
+            (swap_requests.sender_id = users.id AND reviews.reviewer_id = swap_requests.receiver_id)
+            OR (swap_requests.receiver_id = users.id AND reviews.reviewer_id = swap_requests.sender_id)
+          )
+      ) AS average_rating,
+      (
+        SELECT COUNT(*)
+        FROM swap_requests
+        WHERE swap_requests.status = 'completed'
+          AND (swap_requests.sender_id = users.id OR swap_requests.receiver_id = users.id)
+      ) AS completed_swaps
+    FROM users
+    WHERE users.id = ?
+  `).get(id);
+}
+
 function setSessionUser(req, user, next) {
   req.session.regenerate((error) => {
     if (error) {
@@ -127,9 +151,7 @@ function logout(req, res, next) {
 
 function getProfile(req, res, next) {
   try {
-    const user = db
-      .prepare('SELECT id, name, email, bio FROM users WHERE id = ?')
-      .get(req.session.user.id);
+    const user = getProfileById(req.session.user.id);
 
     if (!user) {
       return res.status(404).json({ error: 'Profile not found.' });
@@ -156,9 +178,7 @@ function updateProfile(req, res, next) {
     db.prepare('UPDATE users SET name = ?, bio = ? WHERE id = ?')
       .run(name.trim(), bio.trim(), req.session.user.id);
 
-    const user = db
-      .prepare('SELECT id, name, email, bio FROM users WHERE id = ?')
-      .get(req.session.user.id);
+    const user = getProfileById(req.session.user.id);
 
     if (!user) {
       return res.status(404).json({ error: 'Profile not found.' });

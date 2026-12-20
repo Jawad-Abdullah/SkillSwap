@@ -19,6 +19,7 @@
         <div class="nav-actions">
           <a class="nav-link" href="/browse.html">Browse Skills</a>
           <a class="nav-link" href="/my-requests.html">My Requests</a>
+          <a class="nav-link" href="/dashboard.html">Dashboard</a>
           <button class="button nav-button" type="button" data-logout>Log out</button>
         </div>
       </nav>
@@ -28,6 +29,17 @@
         <p class="eyebrow" data-app-name>SkillSwap</p>
         <h1>Your profile</h1>
         <p class="form-intro">Update how other members see you.</p>
+        <section class="profile-stats" aria-label="Your SkillSwap stats">
+          <div class="profile-stat">
+            <h2>Average rating</h2>
+            <p class="rating-stars" data-profile-stars aria-label="No ratings yet"></p>
+            <p data-profile-average>No ratings yet</p>
+          </div>
+          <div class="profile-stat">
+            <h2>Completed swaps</h2>
+            <p class="profile-stat-value" data-completed-swaps>0</p>
+          </div>
+        </section>
         <label for="name">Name</label>
         <input id="name" name="name" type="text" autocomplete="name" required>
         <label for="email">Email</label>

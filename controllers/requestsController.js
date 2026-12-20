@@ -94,14 +94,19 @@ function listRequests(req, res, next) {
         swap_requests.skill_id, swap_requests.message, swap_requests.status,
         swap_requests.created_at, sender.name AS sender_name,
         receiver.name AS receiver_name, skills.title AS skill_title,
-        skills.category AS skill_category, skills.type AS skill_type
+        skills.category AS skill_category, skills.type AS skill_type,
+        my_review.rating AS my_rating, my_review.comment AS my_comment,
+        my_review.id AS my_review_id
       FROM swap_requests
       JOIN users AS sender ON sender.id = swap_requests.sender_id
       JOIN users AS receiver ON receiver.id = swap_requests.receiver_id
       JOIN skills ON skills.id = swap_requests.skill_id
+      LEFT JOIN reviews AS my_review
+        ON my_review.request_id = swap_requests.id
+        AND my_review.reviewer_id = ?
       WHERE ${userColumn} = ?
       ORDER BY swap_requests.created_at DESC, swap_requests.id DESC
-    `).all(req.session.user.id);
+    `).all(req.session.user.id, req.session.user.id);
 
     return res.json({ requests });
   } catch (error) {
@@ -173,4 +178,58 @@ function updateRequestStatus(req, res, next) {
   }
 }
 
-module.exports = { createRequest, listRequests, updateRequestStatus };
+function createReview(req, res, next) {
+  const id = getRequestId(req, res);
+  if (id === null) {
+    return;
+  }
+
+  const { rating, comment } = req.body || {};
+  if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
+    return res.status(400).json({ error: 'Rating must be a whole number from 1 to 5.' });
+  }
+
+  if (typeof comment !== 'string' || comment.trim().length === 0) {
+    return res.status(400).json({ error: 'A comment is required.' });
+  }
+
+  if (comment.trim().length > 1000) {
+    return res.status(400).json({ error: 'Comment must be 1000 characters or fewer.' });
+  }
+
+  try {
+    const request = db.prepare(`
+      SELECT id, sender_id, receiver_id, status
+      FROM swap_requests
+      WHERE id = ?
+    `).get(id);
+
+    if (!request) {
+      return res.status(404).json({ error: 'Swap request not found.' });
+    }
+
+    const reviewerId = req.session.user.id;
+    if (request.sender_id !== reviewerId && request.receiver_id !== reviewerId) {
+      return res.status(403).json({ error: 'Only people in this swap can leave a review.' });
+    }
+
+    if (request.status !== 'completed') {
+      return res.status(409).json({ error: 'Reviews are available after a swap is completed.' });
+    }
+
+    db.prepare(`
+      INSERT INTO reviews (request_id, reviewer_id, rating, comment)
+      VALUES (?, ?, ?, ?)
+    `).run(id, reviewerId, rating, comment.trim());
+
+    return res.status(201).json({ message: 'Review submitted.' });
+  } catch (error) {
+    if (error.code === 'SQLITE_CONSTRAINT_UNIQUE') {
+      return res.status(409).json({ error: 'You have already reviewed this swap.' });
+    }
+
+    return next(error);
+  }
+}
+
+module.exports = { createRequest, listRequests, updateRequestStatus, createReview };

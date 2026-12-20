@@ -37,6 +37,69 @@ function appendText(parent, tagName, className, value) {
   return element;
 }
 
+function addStars(parent, rating, className) {
+  const display = document.createElement('span');
+  display.className = className;
+  const roundedRating = Math.round(Number(rating));
+
+  for (let star = 1; star <= 5; star += 1) {
+    const icon = document.createElement('span');
+    icon.textContent = star <= roundedRating ? '★' : '☆';
+    icon.setAttribute('aria-hidden', 'true');
+    display.append(icon);
+  }
+
+  display.setAttribute('aria-label', `${Number(rating).toFixed(1)} out of 5 stars`);
+  parent.append(display);
+  return display;
+}
+
+function createReviewForm(request) {
+  const form = document.createElement('form');
+  form.className = 'review-form';
+  form.dataset.reviewForm = request.id;
+
+  const ratingGroup = document.createElement('fieldset');
+  ratingGroup.className = 'rating-group';
+  appendText(ratingGroup, 'legend', '', 'Your rating');
+
+  const choices = document.createElement('div');
+  choices.className = 'rating-choices';
+  for (let rating = 1; rating <= 5; rating += 1) {
+    const label = document.createElement('label');
+    label.className = 'rating-choice';
+    const input = document.createElement('input');
+    input.type = 'radio';
+    input.name = `rating-${request.id}`;
+    input.value = String(rating);
+    input.required = true;
+    input.setAttribute('aria-label', `${rating} star${rating === 1 ? '' : 's'}`);
+    const star = document.createElement('span');
+    star.textContent = '★';
+    star.setAttribute('aria-hidden', 'true');
+    label.append(input, star);
+    choices.append(label);
+  }
+  ratingGroup.append(choices);
+  form.append(ratingGroup);
+
+  const commentLabel = document.createElement('label');
+  commentLabel.htmlFor = `review-comment-${request.id}`;
+  commentLabel.textContent = 'Comment';
+  const comment = document.createElement('textarea');
+  comment.id = commentLabel.htmlFor;
+  comment.name = 'comment';
+  comment.maxLength = 1000;
+  comment.rows = 3;
+  comment.required = true;
+  comment.placeholder = 'Share a few words about the swap.';
+  form.append(commentLabel, comment);
+
+  const submit = appendText(form, 'button', 'button', 'Leave review');
+  submit.type = 'submit';
+  return form;
+}
+
 function addStatusAction(card, request, status, label) {
   const button = appendText(card, 'button', `button request-action request-action-${status}`, label);
   button.type = 'button';
@@ -74,6 +137,26 @@ function createRequestCard(request, direction) {
     actions.className = 'request-actions';
     addStatusAction(actions, request, 'completed', 'Mark completed');
     card.append(actions);
+  }
+
+  if (request.status === 'completed') {
+    const review = document.createElement('section');
+    review.className = 'request-review';
+
+    if (request.my_review_id) {
+      appendText(review, 'h3', '', 'Your review');
+      const ratingLine = document.createElement('p');
+      ratingLine.className = 'review-rating-line';
+      addStars(ratingLine, request.my_rating, 'rating-stars');
+      appendText(ratingLine, 'span', 'review-rating-value', `${Number(request.my_rating).toFixed(1)} / 5`);
+      review.append(ratingLine);
+      appendText(review, 'p', 'review-comment', request.my_comment);
+    } else {
+      appendText(review, 'h3', '', 'Review this swap');
+      review.append(createReviewForm(request));
+    }
+
+    card.append(review);
   }
 
   return card;
@@ -133,6 +216,34 @@ requestList.addEventListener('click', async (event) => {
     await loadRequests(activeDirection);
   } catch (error) {
     button.disabled = false;
+    showRequestFeedback(error.message, 'error');
+  }
+});
+
+requestList.addEventListener('submit', async (event) => {
+  const form = event.target.closest('[data-review-form]');
+  if (!form) {
+    return;
+  }
+
+  event.preventDefault();
+  const selectedRating = form.querySelector('input[type="radio"]:checked');
+  if (!selectedRating) {
+    showRequestFeedback('Choose a star rating before submitting.', 'error');
+    return;
+  }
+
+  try {
+    const result = await requestsApi(`/api/requests/${encodeURIComponent(form.dataset.reviewForm)}/reviews`, {
+      method: 'POST',
+      body: JSON.stringify({
+        rating: Number(selectedRating.value),
+        comment: form.elements.comment.value
+      })
+    });
+    showRequestFeedback(result.message, 'success');
+    await loadRequests(activeDirection);
+  } catch (error) {
     showRequestFeedback(error.message, 'error');
   }
 });

@@ -28,6 +28,23 @@ function formValues(form) {
   return Object.fromEntries(new FormData(form).entries());
 }
 
+function displayStars(element, rating) {
+  const roundedRating = rating === null ? 0 : Math.round(Number(rating));
+  element.replaceChildren();
+
+  for (let star = 1; star <= 5; star += 1) {
+    const icon = document.createElement('span');
+    icon.textContent = star <= roundedRating ? '★' : '☆';
+    icon.setAttribute('aria-hidden', 'true');
+    element.append(icon);
+  }
+
+  element.setAttribute(
+    'aria-label',
+    rating === null ? 'No ratings yet' : `${Number(rating).toFixed(1)} out of 5 stars`
+  );
+}
+
 async function handleAccountForm(form, mode) {
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
@@ -57,6 +74,11 @@ async function loadProfile(form) {
     form.elements.name.value = result.user.name;
     form.elements.email.value = result.user.email;
     form.elements.bio.value = result.user.bio || '';
+    displayStars(form.querySelector('[data-profile-stars]'), result.user.average_rating);
+    form.querySelector('[data-profile-average]').textContent = result.user.average_rating === null
+      ? 'No ratings yet'
+      : `${Number(result.user.average_rating).toFixed(1)} / 5`;
+    form.querySelector('[data-completed-swaps]').textContent = result.user.completed_swaps;
   } catch (error) {
     if (error.message === 'Please log in to continue.') {
       window.location.assign('/login.html');

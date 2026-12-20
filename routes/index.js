@@ -4,11 +4,13 @@ const homeController = require('../controllers/homeController');
 const authController = require('../controllers/authController');
 const skillsController = require('../controllers/skillsController');
 const requestsController = require('../controllers/requestsController');
+const dashboardController = require('../controllers/dashboardController');
 const isLoggedIn = require('../middleware/isLoggedIn');
 
 const router = express.Router();
 
 router.get('/api/branding', homeController.getBranding);
+router.get('/api/dashboard', dashboardController.getDashboard);
 router.post('/api/auth/register', authController.register);
 router.post('/api/auth/login', authController.login);
 router.post('/api/auth/logout', authController.logout);
@@ -22,5 +24,6 @@ router.delete('/api/skills/:id', isLoggedIn, skillsController.deleteSkill);
 router.get('/api/requests', isLoggedIn, requestsController.listRequests);
 router.post('/api/requests', isLoggedIn, requestsController.createRequest);
 router.patch('/api/requests/:id/status', isLoggedIn, requestsController.updateRequestStatus);
+router.post('/api/requests/:id/reviews', isLoggedIn, requestsController.createReview);
 
 module.exports = router;
