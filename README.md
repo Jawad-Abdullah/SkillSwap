@@ -1,304 +1,202 @@
-# SkillSwap
+<div align="center">
 
-**SkillSwap — Trade skills, not money.**
+# 🔄 SkillSwap
 
-SkillSwap is a beginner-friendly web app where people share skills, find
-something new to learn, arrange swaps, and review each other after completing
-an exchange. The app name and tagline are configured together in
-[`config/appConfig.js`](config/appConfig.js).
+**Trade skills, not money.**
 
-## Features
+A web app where people offer what they know, find what they want to learn,
+arrange swaps and review each other.
 
-- Register, log in, log out, and edit your profile.
-- Browse skill listings, search by keyword, and filter by category or offer/want.
-- Create, edit, and delete your own listings.
-- Request another member's skill, then accept, reject, or complete the swap.
-- Leave one 1-to-5-star review per participant after a swap is completed.
-- View profile ratings, completed swaps, community totals, highly rated members,
-  and trending categories.
-- Responsive pages, a remembered light/dark theme, category icons, loading
-  states, and toast notifications.
+![Node.js](https://img.shields.io/badge/Node.js-22%2B-339933?logo=nodedotjs&logoColor=white)
+![Express](https://img.shields.io/badge/Express-4-000000?logo=express&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white)
+![JavaScript](https://img.shields.io/badge/Vanilla-JavaScript-F7DF1E?logo=javascript&logoColor=black)
 
-## Tech stack
+[Features](#-features) • [Screenshots](#-screenshots) • [Getting started](#-getting-started) • [API](#-api-reference) • [Security](#-security)
 
-- Node.js and Express
-- SQLite with `better-sqlite3`
-- `bcrypt` password hashing and `express-session` session authentication
-- `express-rate-limit` for registration and login throttling
-- Plain HTML, CSS, and vanilla JavaScript
-- `dotenv` for local configuration and `cors` for optional, allowlisted origins
+</div>
 
-## Setup
+![SkillSwap landing page](docs/screenshots/home.png)
 
-1. Install Node.js (LTS recommended) and open a terminal in this project folder.
-2. Install dependencies:
+## ✨ Features
 
-   ```powershell
-   npm.cmd install
-   ```
+- **Accounts:** register, log in, log out and edit your profile.
+- **Skill listings:** publish, edit and delete skills you offer or want.
+- **Discovery:** search by keyword and filter by category or listing type.
+- **Swap requests:** send a request, then accept, reject or complete the swap.
+- **Reviews:** each participant can rate a completed swap from 1 to 5 stars.
+- **Community dashboard:** member and skill totals, completed swaps, top-rated members and trending categories.
+- **Interface:** responsive layout, light and dark themes, loading states and toast notifications.
 
-3. Create your local environment file:
+## 📸 Screenshots
 
-   ```powershell
-   Copy-Item .env.example .env
-   ```
+| Categories | Browse skills |
+|---|---|
+| ![Skill categories](docs/screenshots/categories.png) | ![Browse and search skills](docs/screenshots/browse.png) |
 
-   Generate a strong session secret:
+| Community dashboard | Log in |
+|---|---|
+| ![Community dashboard](docs/screenshots/dashboard.png) | ![Login page](docs/screenshots/login.png) |
 
-   ```powershell
-   node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
-   ```
+## 🛠 Tech stack
 
-   Put the generated value in `.env` as `SESSION_SECRET`. Keep `.env` private.
-   `CORS_ORIGIN` can be left blank for the normal same-origin website. If you
-   use a separate frontend origin, list only trusted origins, comma-separated.
+| Layer | Technology |
+|---|---|
+| Frontend | HTML, CSS, vanilla JavaScript |
+| Backend | Node.js, Express |
+| Database | SQLite (`better-sqlite3`) |
+| Authentication | `express-session`, `bcrypt` |
+| Protection and config | `express-rate-limit`, `cors`, `dotenv` |
 
-4. Create the demo data:
+## 🚀 Getting started
 
-   ```powershell
-   npm.cmd run db:seed
-   ```
+### Prerequisites
 
-5. Start the server:
+- [Node.js](https://nodejs.org/) 22 or newer
+- Git
 
-   ```powershell
-   npm.cmd start
-   ```
+### Installation
 
-6. Open <http://localhost:3000>.
+```bash
+git clone https://github.com/Jawad-Abdullah/SkillSwap.git
+cd SkillSwap
+npm install
+```
 
-PowerShell may block the `npm.ps1` command depending on the machine's execution
-policy; using `npm.cmd` avoids changing that policy.
+Create your environment file:
 
-The server creates the SQLite tables on startup. The seed script is safe to run
-again and fills in demo users, skills, requests, and reviews without duplicating
-them.
+```bash
+cp .env.example .env
+```
 
-## Demo accounts
+Generate a session secret and set it as `SESSION_SECRET` in `.env`:
+
+```bash
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+```
+
+Load the demo data and start the server:
+
+```bash
+npm run db:seed
+npm start
+```
+
+Open <http://localhost:3000>.
+
+> **Windows PowerShell:** use `Copy-Item .env.example .env`. If scripts are blocked, run `npm.cmd` in place of `npm`.
+
+### Environment variables
+
+| Variable | Required | Description |
+|---|---|---|
+| `SESSION_SECRET` | Yes | At least 32 characters. The server will not start without it. |
+| `PORT` | No | Server port. Defaults to `3000`. |
+| `NODE_ENV` | No | Set to `production` for HTTPS-only session cookies. |
+| `CORS_ORIGIN` | No | Comma-separated trusted origins. Leave blank for same-origin use. |
+
+### Demo accounts
 
 | Email | Password |
 |---|---|
 | `demo1@test.com` | `123456` |
 | `demo2@test.com` | `123456` |
 
-These are public demonstration credentials. Do not reuse the demo password for
-personal accounts.
+These credentials are public and meant for local testing only.
 
-## Screenshots
+## 🔁 How a swap works
 
-Add screenshots to `docs/screenshots/` and use the placeholders below:
-
-![Landing page screenshot](docs/screenshots/home.png)
-
-![Browse skills screenshot](docs/screenshots/browse.png)
-
-![Requests and reviews screenshot](docs/screenshots/requests.png)
-
-![Dashboard screenshot](docs/screenshots/dashboard.png)
-
-## Database and ER diagram description
-
-The database contains four application tables:
-
-- **users** (`id` primary key): account name, unique email, bcrypt password
-  hash, optional bio, and creation time.
-- **skills** (`id` primary key): a skill listing owned by one user, with title,
-  description, category, `offer`/`want` type, and creation time.
-- **swap_requests** (`id` primary key): a request linking the sender, receiver,
-  and requested skill; it also stores a message, status, and creation time.
-- **reviews** (`id` primary key): one participant's rating and comment for a
-  completed swap request.
-
-Text ER diagram:
-
-```text
-users (1) ──< skills (many)
-  │
-  ├── (1) ──< swap_requests (many) as sender
-  ├── (1) ──< swap_requests (many) as receiver
-  └── (1) ──< reviews (many) as reviewer
-
-skills (1) ──< swap_requests (many)
-swap_requests (1) ──< reviews (many; at most one per participant)
+```mermaid
+stateDiagram-v2
+    [*] --> Pending: Member sends request
+    Pending --> Accepted: Owner accepts
+    Pending --> Rejected: Owner rejects
+    Accepted --> Completed: Either participant
+    Completed --> [*]: Both can leave a review
+    Rejected --> [*]
 ```
 
-Foreign keys cascade deletes. Database checks constrain skill types, request
-statuses, and review ratings. A partial unique index prevents duplicate
-pending requests by the same sender for the same skill.
+## 📡 API reference
 
-Sessions are stored in the `sessions` table in the same SQLite database and
-expire after 24 hours. The database file is `db/skillswap.db` and is ignored by
-Git.
+🔒 means a logged-in session is required.
 
-## API endpoints
+| Method | Endpoint | Description | Auth |
+|---|---|---|:---:|
+| `GET` | `/api/branding` | App name and tagline | |
+| `POST` | `/api/auth/register` | Create an account and sign in | |
+| `POST` | `/api/auth/login` | Start a session | |
+| `POST` | `/api/auth/logout` | End the session | |
+| `GET` | `/api/profile` | Profile, rating and completed swaps | 🔒 |
+| `PUT` | `/api/profile` | Update name and bio | 🔒 |
+| `GET` | `/api/skills` | List skills (`keyword`, `category`, `type` filters) | |
+| `GET` | `/api/skills/:id` | Get one skill | |
+| `POST` | `/api/skills` | Create a skill | 🔒 |
+| `PUT` | `/api/skills/:id` | Update your skill | 🔒 |
+| `DELETE` | `/api/skills/:id` | Delete your skill | 🔒 |
+| `GET` | `/api/requests?direction=sent\|received` | List your requests | 🔒 |
+| `POST` | `/api/requests` | Request another member's skill | 🔒 |
+| `PATCH` | `/api/requests/:id/status` | Accept, reject or complete | 🔒 |
+| `POST` | `/api/requests/:id/reviews` | Review a completed swap | 🔒 |
+| `GET` | `/api/dashboard` | Community statistics | |
 
-Protected endpoints require the session cookie created by registration or
-login. All request data is validated by the server.
+<details>
+<summary>Example request bodies</summary>
 
-| Method | URL | Purpose |
-|---|---|---|
-| `GET` | `/api/branding` | Read the configured app name and tagline. |
-| `POST` | `/api/auth/register` | Validate input, create an account, and sign in. |
-| `POST` | `/api/auth/login` | Verify credentials and start a session. |
-| `POST` | `/api/auth/logout` | Destroy the current session and clear its cookie. |
-| `GET` | `/api/profile` | Get the signed-in user's profile, average rating, and completed swaps. |
-| `PUT` | `/api/profile` | Update the signed-in user's name and bio. |
-| `GET` | `/api/skills` | List skills newest-first; optional `keyword`, `category`, and `type` filters. |
-| `GET` | `/api/skills/:id` | Read one skill. |
-| `POST` | `/api/skills` | Create a skill owned by the signed-in user. |
-| `PUT` | `/api/skills/:id` | Update a skill; only its owner may do so. |
-| `DELETE` | `/api/skills/:id` | Delete a skill; only its owner may do so. |
-| `GET` | `/api/requests?direction=sent` or `?direction=received` | List the signed-in user's sent or received requests, with joined names and skill details. |
-| `POST` | `/api/requests` | Request another user's skill with a message. |
-| `PATCH` | `/api/requests/:id/status` | Accept/reject a pending request as receiver, or complete an accepted request as either participant. |
-| `POST` | `/api/requests/:id/reviews` | Submit a 1-to-5 rating and comment for a completed swap. |
-| `GET` | `/api/dashboard` | Read community totals, top-rated members, and trending categories. |
-
-Example request bodies:
-
-```json
+```jsonc
+// POST /api/auth/register
 { "name": "Alex", "email": "alex@example.com", "password": "secret123" }
-```
 
-```json
-{ "title": "Guitar basics", "description": "Beginner chords and strumming.", "category": "Music", "type": "offer" }
-```
+// POST /api/skills
+{ "title": "Guitar basics", "description": "Beginner chords.", "category": "Music", "type": "offer" }
 
-```json
+// POST /api/requests
 { "skill_id": 1, "message": "I can trade a design lesson for this." }
-```
 
-```json
+// PATCH /api/requests/:id/status
 { "status": "accepted" }
+
+// POST /api/requests/:id/reviews
+{ "rating": 5, "comment": "Clear and friendly lesson." }
 ```
 
-## User journey
+</details>
 
-1. A visitor opens the landing page and browses public skills.
-2. They register or log in; the server creates a protected session.
-3. They complete their profile and publish an offered or wanted skill.
-4. They browse, search, or filter and send a short request for someone else's
-   listing.
-5. The skill owner reviews received requests and accepts or rejects one.
-6. Both participants arrange and perform their exchange; either can mark an
-   accepted request completed.
-7. Each participant may leave one rating and comment about the other.
-8. Profile ratings and community dashboard totals update from the database.
+## 🗄 Database
 
-## Project structure
+```mermaid
+erDiagram
+    users ||--o{ skills : owns
+    users ||--o{ swap_requests : sends
+    users ||--o{ swap_requests : receives
+    skills ||--o{ swap_requests : "is requested in"
+    swap_requests ||--o{ reviews : has
+    users ||--o{ reviews : writes
+```
+
+A separate `sessions` table stores logins, which expire after 24 hours. Tables are created automatically in `db/skillswap.db`, which Git ignores.
+
+## 📁 Project structure
 
 ```text
-config/       Shared app branding
-controllers/  API validation and request handlers
-db/           SQLite schema, persistent session store, and seed script
-middleware/   Login protection, authentication throttling, and error handling
-public/       HTML pages, CSS, favicon, and browser JavaScript
-routes/       API route map
-app.js        Express app and server startup
+SkillSwap/
+├── config/        App name and tagline
+├── controllers/   Validation and request handlers
+├── db/            Schema, session store and seed script
+├── middleware/    Auth guard, rate limiting and error handling
+├── public/        HTML, CSS and browser JavaScript
+├── routes/        API route map
+└── app.js         Server entry point
 ```
 
-## Security notes
+## 🔐 Security
 
-- SQL statements use bound parameters; the few SQL fragments selected at
-  runtime come from fixed server-side allowlists.
-- Passwords are hashed with bcrypt; login and registration attempts are
-  rate-limited.
-- Sessions use a regenerated ID on sign-in, an HTTP-only `SameSite=Lax` cookie,
-  a 24-hour expiry, and SQLite persistence.
-- The server refuses to start without a `SESSION_SECRET` of at least 32
-  characters. Use HTTPS and set `NODE_ENV=production` when deployed.
-- Cross-origin access is disabled unless trusted origins are added to
-  `CORS_ORIGIN`.
-- JSON and form request bodies are limited to 16 KB.
+- Passwords are hashed with bcrypt.
+- SQL values are passed as bound parameters.
+- Session IDs are regenerated at sign-in, and cookies are `HttpOnly` with `SameSite=Lax`.
+- Registration and login attempts are rate-limited.
+- Ownership and participant checks are enforced on the server.
+- Request bodies are limited to 16 KB.
 
-## Viva questions and short answers
+## 👤 Author
 
-### Authentication
-
-1. **Why are passwords hashed?**
-
-   So the database does not store a user's plain password.
-2. **What does bcrypt do?**
-
-   It turns a password into a salted hash that is expensive to guess.
-3. **What is a session?**
-
-   Server-side data that remembers a user between requests.
-4. **Why regenerate a session ID after login?**
-
-   To prevent an attacker from reusing a session ID chosen before login.
-5. **How are protected APIs restricted?**
-
-   The `isLoggedIn` middleware checks for a user in the session.
-
-### Skills
-
-6. **Who can edit a skill?**
-
-   Only the user who owns it.
-7. **How does skill search work?**
-
-   The API checks the keyword and optional category/type filters.
-8. **How is SQL injection prevented?**
-
-   User values are bound as SQL parameters rather than concatenated into queries.
-9. **What do `offer` and `want` mean?**
-
-   `offer` is a skill the user can teach; `want` is one they want to learn.
-10. **Why validate input on the server?**
-
-    Browser checks can be bypassed, so the server must enforce valid data.
-
-### Swap requests
-
-11. **Can users request their own skills?**
-
-    No, the API rejects requests for the caller's own listing.
-12. **Who can accept or reject a request?**
-
-    The receiving skill owner.
-13. **Who can mark a swap completed?**
-
-    Either participant, but only after it has been accepted.
-14. **How are duplicate pending requests prevented?**
-
-    A partial unique database index allows at most one pending request per sender and skill.
-15. **What are the valid request statuses?**
-
-    Pending, accepted, rejected, and completed.
-
-### Reviews and UI
-
-16. **When can a review be submitted?**
-
-    After the swap request is completed.
-17. **How many reviews can one participant leave per swap?**
-
-    One, enforced by a unique database index.
-18. **How is the average profile rating calculated?**
-
-    SQL `AVG` aggregates reviews received by that user.
-19. **How does the theme choice persist?**
-
-    Vanilla JavaScript saves it in browser `localStorage`.
-20. **How does the UI display API errors?**
-
-    It shows inline feedback and non-blocking toast notifications.
-
-### Database and general
-
-21. **What database does the project use?**
-
-    SQLite accessed with `better-sqlite3`.
-22. **What is a foreign key?**
-
-    A column that refers to a row in another table and keeps their relationship valid.
-23. **What does `ON DELETE CASCADE` do?**
-
-    It deletes related rows when the referenced parent row is deleted.
-24. **What does the seed script do?**
-
-    It creates repeatable demo users and sample app data.
-25. **What is the purpose of the dashboard?**
-
-    To summarize user, skill, swap, rating, and category activity.
+**Jawad Abdullah** ([@Jawad-Abdullah](https://github.com/Jawad-Abdullah))
