@@ -16,7 +16,7 @@ arrange swaps and review each other.
 
 </div>
 
-![SkillSwap landing page](docs/screenshots/home.png)
+![SkillSwap landing page](screenshots/home.png)
 
 ## ✨ Features
 
@@ -32,11 +32,11 @@ arrange swaps and review each other.
 
 | Categories | Browse skills |
 |---|---|
-| ![Skill categories](docs/screenshots/categories.png) | ![Browse and search skills](docs/screenshots/browse.png) |
+| ![Skill categories](screenshots/categories.png) | ![Browse and search skills](screenshots/browse.png) |
 
 | Community dashboard | Log in |
 |---|---|
-| ![Community dashboard](docs/screenshots/dashboard.png) | ![Login page](docs/screenshots/login.png) |
+| ![Community dashboard](screenshots/dashboard.png) | ![Login page](screenshots/login.png) |
 
 ## 🛠 Tech stack
 
